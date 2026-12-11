@@ -262,8 +262,6 @@
       var ul = el("ul");
       guide.forEach(function (line) { ul.appendChild(el("li", null, line)); });
       left.appendChild(ul);
-    } else {
-      left.appendChild(el("p", "later", "型號位置指示：稍後補上"));
     }
     if (modelText) modelText.appendChild(left);
     else row.appendChild(left);
