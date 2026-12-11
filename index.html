@@ -105,12 +105,14 @@
   .faq:has(input:checked) { border-color: var(--brand); background: #eaf2fb; }
 
   /* 第 3 步：聯絡 */
-  .contact { margin-top: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
-  .contact .left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .contact { margin-top: 12px; display: grid; grid-template-columns: minmax(0, max-content) minmax(160px, 1fr); gap: 10px; align-items: center; }
+  .contact .left { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+  .phone-pair { display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: nowrap; }
   .phone-big {
     font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--brand); text-decoration: none; white-space: nowrap;
   }
-  .contact .cta .btn { flex: 0 1 auto; min-width: 170px; }
+  .contact .cta { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .contact .cta .btn { flex: 0 1 auto; min-width: 0; }
   .btn-call.outline { border: 2px solid var(--brand); }
   .faq-preview {
     margin: 0; padding: 6px 10px; border-radius: 8px;
@@ -138,11 +140,12 @@
     .hero .cta { width: 100%; }
     .cat-list { grid-template-columns: repeat(2, 1fr); }
     .faq-list { grid-template-columns: repeat(3, 1fr); }
-    .contact { grid-template-columns: 168px minmax(0, 1fr); gap: 8px; align-items: center; }
-    .contact .left { flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
-    .contact .cta { width: 100%; flex-direction: column; }
-    .contact .cta .btn { flex: 1 1 auto; min-width: 0; width: 100%; padding-left: 4px; padding-right: 4px; font-size: .78rem; white-space: normal; text-align: center; line-height: 1.2; }
-    .phone-big { font-size: 1.35rem; }
+    .contact { grid-template-columns: 1fr; gap: 8px; align-items: start; }
+    .contact .left { flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; flex-wrap: nowrap; }
+    .contact .cta { width: auto; flex-direction: row; flex-wrap: nowrap; gap: 6px; }
+    .phone-pair { gap: 8px; }
+    .phone-big { font-size: 1.05rem; }
+    .contact .cta .btn { flex: 0 1 auto; min-width: 0; width: auto; padding: 8px 6px; font-size: .74rem; white-space: nowrap; text-align: center; line-height: 1.2; }
     .dock { display: flex; }
     footer { padding-bottom: 80px; }
   }
@@ -195,7 +198,10 @@
       <div class="left">
         <div>
           <h2><span class="n">3</span>聯絡我哋</h2>
-          <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
+          <div class="phone-pair">
+            <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
+            <a class="phone-big js-tel2" href="#"><span class="js-phone2"></span></a>
+          </div>
         </div>
         <div class="cta">
           <a class="btn btn-call outline js-tel" href="#">📞 打電話</a>
@@ -231,9 +237,11 @@
   var cfg = window.SITE_CONFIG || {};
   // 淨係保留數字，就算打咗空格或者「-」都唔會出錯
   var phone = String(cfg.phone || "").replace(/\D/g, "");
+  var phone2 = String(cfg.phone2 || "").replace(/\D/g, "");
   var cc = String(cfg.countryCode || "852").replace(/\D/g, "");
   // 如果有人連 852 都打埋入去，自動去掉，避免 WhatsApp 連結變成 852852...
   if (phone.length === 8 + cc.length && phone.indexOf(cc) === 0) phone = phone.slice(cc.length);
+  if (phone2.length === 8 + cc.length && phone2.indexOf(cc) === 0) phone2 = phone2.slice(cc.length);
 
   var phones = document.querySelectorAll(".js-phone");
   var tels = document.querySelectorAll(".js-tel");
@@ -349,6 +357,10 @@
 
   phones.forEach(function (el) { el.textContent = phone; });
   tels.forEach(function (el) { el.setAttribute("href", "tel:+" + cc + phone); });
+  document.querySelectorAll(".js-phone2").forEach(function (el) { el.textContent = phone2; });
+  document.querySelectorAll(".js-tel2").forEach(function (el) {
+    if (phone2) el.setAttribute("href", "tel:+" + cc + phone2);
+  });
 
   boxes.forEach(function (b) { b.addEventListener("change", refreshWa); });
   // 撳 WhatsApp 掣嗰一刻再更新一次，確保帶最新揀選
