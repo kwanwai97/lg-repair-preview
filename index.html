@@ -74,6 +74,8 @@
   .cat:has(input:focus-visible), .faq:has(input:focus-visible) { outline: 3px solid #9cc3ea; outline-offset: 2px; }
 
   .guide { border-top: 1px dashed var(--line); padding-top: 8px; }
+  .model-text { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .guide-row { grid-template-columns: 1fr; }
   .guide-row { display: grid; grid-template-columns: 1fr 170px; gap: 10px; align-items: start; }
   .guide h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand); }
   .guide ul { margin: 0; padding-left: 1.2em; font-size: .9rem; }
@@ -200,6 +202,8 @@
         <p class="note">WhatsApp 只會打開對話並預填內容，唔會自動送出，你可以睇過先自己撳傳送。</p>
       </div>
     </section>
+
+    <div class="guide model-text" id="model-text"></div>
   </div>
 </main>
 
@@ -244,9 +248,12 @@
     return e;
   }
 
+  var modelText = document.getElementById("model-text");
+
   function renderGuide() {
     if (!catGuide) return;
     catGuide.textContent = "";
+    if (modelText) modelText.textContent = "";
     if (!selectedCat) {
       catGuide.appendChild(el("p", null, "請喺上面揀產品類別。"));
       return;
@@ -262,7 +269,8 @@
     } else {
       left.appendChild(el("p", "later", "型號位置指示：稍後補上"));
     }
-    row.appendChild(left);
+    if (modelText) modelText.appendChild(left);
+    else row.appendChild(left);
 
     var grid = el("div", "photo-grid");
     var photos = Array.isArray(selectedCat.photos) ? selectedCat.photos : [];
