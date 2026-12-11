@@ -74,7 +74,7 @@
   .cat:has(input:focus-visible), .faq:has(input:focus-visible) { outline: 3px solid #9cc3ea; outline-offset: 2px; }
 
   .guide { border-top: 1px dashed var(--line); padding-top: 8px; }
-  .model-text { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .model-text { margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px dashed var(--line); border-top: 0; }
   .guide-row { grid-template-columns: 1fr; }
   .guide-row { display: grid; grid-template-columns: 1fr 170px; gap: 10px; align-items: start; }
   .guide h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand); }
@@ -172,6 +172,7 @@
       </section>
 
       <section class="panel" id="faq">
+        <div class="guide model-text" id="model-text"></div>
         <h2><span class="n">2</span>揀你遇到嘅問題</h2>
         <p class="hint">可以揀多過一個，亦可以唔揀。</p>
         <div class="faq-list">
@@ -203,7 +204,6 @@
       </div>
     </section>
 
-    <div class="guide model-text" id="model-text"></div>
   </div>
 </main>
 
