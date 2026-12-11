@@ -127,7 +127,7 @@
 
 
   /* 每個電話下面一個 WhatsApp，兩個號碼上下排列 */
-  .pair-stack { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: max-content; max-width: 100%; }
+  .pair-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: max-content; max-width: 100%; align-items: center; }
   .pair-stack .btn { flex: none; width: 100%; }
   .hero .pair-stack .btn-call { background: #fff; color: var(--brand); }
   .contact .pair-stack .phone-big { text-align: center; }
@@ -156,8 +156,10 @@
     .phone-pair { gap: 8px; }
     .phone-big { font-size: 1.05rem; }
     .contact .cta .btn { flex: 0 1 auto; min-width: 0; width: auto; padding: 8px 6px; font-size: .74rem; white-space: nowrap; text-align: center; line-height: 1.2; }
+    .contact .pair-stack { width: 100%; }
+    .contact .pair-stack .btn { white-space: normal; font-size: .78rem; padding: 8px 4px; line-height: 1.2; }
     .dock { display: flex; }
-    footer { padding-bottom: 230px; }
+    footer { padding-bottom: 140px; }
   }
   @media (max-width: 420px) {
     .cat, .faq { padding-left: 4px; padding-right: 4px; font-size: .82rem; gap: 4px; }
@@ -177,8 +179,8 @@
     </div>
     <div class="pair-stack">
       <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
-      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
       <a class="btn btn-call js-tel2" href="#">📞 致電 <span class="js-phone2"></span></a>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
       <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
     </div>
   </div>
@@ -212,8 +214,8 @@
         <h2><span class="n">3</span>聯絡我哋</h2>
         <div class="pair-stack">
           <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
-          <a class="btn btn-wa js-wa" id="faq-wa" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
           <a class="phone-big js-tel2" href="#"><span class="js-phone2"></span></a>
+          <a class="btn btn-wa js-wa" id="faq-wa" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
           <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
         </div>
       </div>
@@ -237,8 +239,8 @@
 <div class="dock">
   <div class="pair-stack">
     <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
-    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
     <a class="btn btn-call js-tel2" href="#">📞 致電 <span class="js-phone2"></span></a>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
     <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
   </div>
 </div>
@@ -317,6 +319,11 @@
     }
   }
 
+  var PROBLEMS = {
+    washer: ["著唔到機", "版面問題", "漏水", "唔排水", "代碼問題", "其他"],
+    fridge: ["著唔到機", "唔製冷", "漏水", "異音", "結霜嚴重", "其他"],
+    dehumidifier: ["著唔到機", "唔抽濕", "漏水", "異音", "顯示異常", "其他"]
+  };
   if (catList) {
     var first = null;
     cats.forEach(function (c) {
@@ -345,13 +352,20 @@
   var faqList = document.querySelector(".faq-list");
   var problemHintLine = document.querySelector("#faq .hint");
   function updateProblems() {
-    var washer = selectedCat && selectedCat.id === "washer";
-    if (faqList) faqList.hidden = !washer;
-    if (problemHintLine) problemHintLine.hidden = !washer;
-    if (problemHint) problemHint.hidden = washer;
-    if (!washer) {
-      boxes.forEach(function (b) { b.checked = false; });
-    }
+    var id = selectedCat && selectedCat.id;
+    var list = PROBLEMS[id];
+    var showList = !!list;
+    if (faqList) faqList.hidden = !showList;
+    if (problemHintLine) problemHintLine.hidden = !showList;
+    if (problemHint) problemHint.hidden = showList;
+    boxes.forEach(function (b, i) {
+      b.checked = false;
+      if (list && list[i]) {
+        b.value = list[i];
+        var label = b.parentNode.querySelector("span");
+        if (label) label.textContent = list[i];
+      }
+    });
   }
 
   // ---------- WhatsApp 預填內容 ----------
