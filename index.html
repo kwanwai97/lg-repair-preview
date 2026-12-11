@@ -95,6 +95,7 @@
 
   /* 常見問題 */
   .faq-list { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+  .faq-list[hidden], .hint[hidden] { display: none; }
   .faq {
     display: flex; flex-direction: row; gap: 8px; align-items: center;
     white-space: nowrap;
@@ -183,13 +184,14 @@
       <section class="panel" id="faq">
         <h2><span class="n">2</span>揀你遇到嘅問題</h2>
         <p class="hint">可以揀多過一個，亦可以唔揀。</p>
+        <p class="hint" id="problem-contact" hidden>請聯絡講出問題</p>
         <div class="faq-list">
           <label class="faq"><input type="checkbox" name="problem" value="著唔到機"><span>著唔到機</span></label>
           <label class="faq"><input type="checkbox" name="problem" value="版面問題"><span>版面問題</span></label>
           <label class="faq"><input type="checkbox" name="problem" value="漏水"><span>漏水</span></label>
           <label class="faq"><input type="checkbox" name="problem" value="唔排水"><span>唔排水</span></label>
           <label class="faq"><input type="checkbox" name="problem" value="代碼問題"><span>代碼問題</span></label>
-          <label class="faq"><input type="checkbox" name="problem" value="其他問題"><span>其他問題</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="其他"><span>其他</span></label>
         </div>
       </section>
     </div>
@@ -313,7 +315,7 @@
       inp.name = "category";
       inp.value = c.id || c.name;
       inp.addEventListener("change", function () {
-        if (inp.checked) { selectedCat = c; renderGuide(); refreshWa(); }
+        if (inp.checked) { selectedCat = c; renderGuide(); updateProblems(); refreshWa(); }
       });
       lab.appendChild(inp);
       lab.appendChild(el("span", null, c.name));
@@ -321,8 +323,23 @@
       if (!first) { first = c; inp.checked = true; }
     });
     selectedCat = first;
+    updateProblems();
     if (!cats.length) catList.appendChild(el("span", null, "（請檢查 config.js 嘅產品類別設定）"));
     renderGuide();
+  }
+
+
+  var problemHint = document.getElementById("problem-contact");
+  var faqList = document.querySelector(".faq-list");
+  var problemHintLine = document.querySelector("#faq .hint");
+  function updateProblems() {
+    var washer = selectedCat && selectedCat.id === "washer";
+    if (faqList) faqList.hidden = !washer;
+    if (problemHintLine) problemHintLine.hidden = !washer;
+    if (problemHint) problemHint.hidden = washer;
+    if (!washer) {
+      boxes.forEach(function (b) { b.checked = false; });
+    }
   }
 
   // ---------- WhatsApp 預填內容 ----------
