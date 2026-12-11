@@ -1,0 +1,3 @@
+型號位置相片放喺呢個資料夾。
+放入相片之後，喺 config.js 對應類別嘅 photos 寫低路徑，例如：
+  { src: "photos/washer-1.jpg", caption: "說明文字" }
