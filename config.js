@@ -63,7 +63,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "other",
-      name: "其他 LG 產品",
+      name: "其他型號",
       modelGuide: [],  // 未有指示：頁面顯示「型號位置指示：稍後補上」
       photos: []
     }

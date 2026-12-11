@@ -52,7 +52,7 @@
   .btn-wa { background: var(--wa); color: #fff; }
 
   main .wrap { padding: 12px 0 8px; }
-  .cols { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .cols { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--brand); }
   h2 .n {
@@ -103,7 +103,7 @@
   .faq:has(input:checked) { border-color: var(--brand); background: #eaf2fb; }
 
   /* 第 3 步：聯絡 */
-  .contact { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+  .contact { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
   .contact .left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .phone-big {
     font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--brand); text-decoration: none; white-space: nowrap;
@@ -137,7 +137,8 @@
     .cat-list { grid-template-columns: repeat(2, 1fr); }
     .contact { grid-template-columns: 1fr; gap: 10px; }
     .contact .cta { width: 100%; }
-    .contact .cta .btn { flex: 1 1 140px; }
+    .contact .cta { flex-direction: column; }
+    .contact .cta .btn { flex: 1 1 auto; min-width: 0; width: 100%; }
     .dock { display: flex; }
     footer { padding-bottom: 80px; }
   }
@@ -166,13 +167,11 @@
   <div class="wrap">
     <div class="cols">
       <section class="panel" id="categories">
-        <h2><span class="n">1</span>揀產品類別，影低型號</h2>
+        <h2><span class="n">1</span>揀產品類別</h2>
         <div class="cat-list" id="cat-list" role="radiogroup" aria-label="產品類別"></div>
-        <div class="guide" id="cat-guide"></div>
       </section>
 
       <section class="panel" id="faq">
-        <div class="guide model-text" id="model-text"></div>
         <h2><span class="n">2</span>揀你遇到嘅問題</h2>
         <p class="hint">可以揀多過一個，亦可以唔揀。</p>
         <div class="faq-list">
@@ -183,7 +182,6 @@
           <label class="faq"><input type="checkbox" name="problem" value="代碼問題"><span>代碼問題</span></label>
           <label class="faq"><input type="checkbox" name="problem" value="其他問題"><span>其他問題</span></label>
         </div>
-        <p class="send-note">📷 影低型號之後，撳 WhatsApp 掣開對話，<strong>再喺 WhatsApp 自己附上張型號相</strong>，然後自己撳傳送。呢個網頁唔會傳相。</p>
       </section>
     </div>
 
@@ -204,6 +202,8 @@
       </div>
     </section>
 
+    <p class="send-note">📷 撳 WhatsApp 開對話，再喺 WhatsApp 附上你產品型號，然後自己喺 WhatsApp 傳送。</p>
+    <div class="guide model-text" id="model-text"></div>
   </div>
 </main>
 
@@ -251,13 +251,9 @@
   var modelText = document.getElementById("model-text");
 
   function renderGuide() {
-    if (!catGuide) return;
-    catGuide.textContent = "";
+    if (catGuide) catGuide.textContent = "";
     if (modelText) modelText.textContent = "";
-    if (!selectedCat) {
-      catGuide.appendChild(el("p", null, "請喺上面揀產品類別。"));
-      return;
-    }
+    if (!selectedCat) return;
     var row = el("div", "guide-row");
     var left = el("div");
     left.appendChild(el("h3", null, selectedCat.name + "：型號貼紙喺邊？"));
@@ -289,8 +285,10 @@
     if (!grid.children.length) {
       grid.appendChild(el("div", "photo-slot", "型號位置相片：稍後補上"));
     }
-    row.appendChild(grid);
-    catGuide.appendChild(row);
+    if (catGuide) {
+      row.appendChild(grid);
+      catGuide.appendChild(row);
+    }
   }
 
   if (catList) {
