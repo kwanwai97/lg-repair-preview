@@ -105,7 +105,7 @@
   .faq:has(input:checked) { border-color: var(--brand); background: #eaf2fb; }
 
   /* 第 3 步：聯絡 */
-  .contact { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  .contact { margin-top: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
   .contact .left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .phone-big {
     font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--brand); text-decoration: none; white-space: nowrap;
@@ -138,10 +138,11 @@
     .hero .cta { width: 100%; }
     .cat-list { grid-template-columns: repeat(2, 1fr); }
     .faq-list { grid-template-columns: repeat(3, 1fr); }
-    .contact { grid-template-columns: 1fr; gap: 10px; }
-    .contact .cta { width: 100%; }
-    .contact .cta { flex-direction: column; }
-    .contact .cta .btn { flex: 1 1 auto; min-width: 0; width: 100%; }
+    .contact { grid-template-columns: 168px minmax(0, 1fr); gap: 8px; align-items: center; }
+    .contact .left { flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
+    .contact .cta { width: 100%; flex-direction: column; }
+    .contact .cta .btn { flex: 1 1 auto; min-width: 0; width: 100%; padding-left: 4px; padding-right: 4px; font-size: .78rem; white-space: normal; text-align: center; line-height: 1.2; }
+    .phone-big { font-size: 1.35rem; }
     .dock { display: flex; }
     footer { padding-bottom: 80px; }
   }
