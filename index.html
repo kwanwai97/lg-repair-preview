@@ -63,7 +63,7 @@
   .hint { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
 
   /* 產品類別 */
-  .cat-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .cat-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
   .cat {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     background: var(--card); border: 2px solid var(--line); border-radius: 10px;
@@ -129,17 +129,13 @@
   .dock .btn { flex: 1 1 0; font-size: 1rem; padding: 10px 8px; min-height: 46px; }
   .dock .btn-call { background: var(--brand); color: #fff; }
 
-  @media (min-width: 980px) {
-    .faq-list { grid-template-columns: repeat(6, 1fr); }
-    .faq { justify-content: center; }
-  }
   @media (max-width: 760px) {
     .cols { grid-template-columns: 1fr; }
     .hero { padding: 14px 0 12px; }
     .hero h1 { font-size: 1.35rem; }
     .hero .cta { width: 100%; }
     .cat-list { grid-template-columns: repeat(2, 1fr); }
-    .faq-list { grid-template-columns: repeat(2, 1fr); }
+    .faq-list { grid-template-columns: repeat(3, 1fr); }
     .contact { grid-template-columns: 1fr; gap: 10px; }
     .contact .cta { width: 100%; }
     .contact .cta { flex-direction: column; }
