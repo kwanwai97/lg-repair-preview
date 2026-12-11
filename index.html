@@ -125,6 +125,15 @@
   footer { padding: 6px 0 12px; color: var(--muted); font-size: .8rem; text-align: center; }
   footer p { margin: 0; }
 
+
+  /* 每個電話下面一個 WhatsApp，兩個號碼上下排列 */
+  .pair-stack { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: max-content; max-width: 100%; }
+  .pair-stack .btn { flex: none; width: 100%; }
+  .hero .pair-stack .btn-call { background: #fff; color: var(--brand); }
+  .contact .pair-stack .phone-big { text-align: center; }
+  .dock .pair-stack { width: 100%; gap: 6px; }
+  .dock { flex-direction: column; }
+
   /* 手機底部固定聯絡列 */
   .dock {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
@@ -148,7 +157,7 @@
     .phone-big { font-size: 1.05rem; }
     .contact .cta .btn { flex: 0 1 auto; min-width: 0; width: auto; padding: 8px 6px; font-size: .74rem; white-space: nowrap; text-align: center; line-height: 1.2; }
     .dock { display: flex; }
-    footer { padding-bottom: 80px; }
+    footer { padding-bottom: 230px; }
   }
   @media (max-width: 420px) {
     .cat, .faq { padding-left: 4px; padding-right: 4px; font-size: .82rem; gap: 4px; }
@@ -166,9 +175,11 @@
       <h1>LG 洗衣機、雪櫃、抽濕機維修</h1>
       <p class="lead">其他 LG 產品都歡迎查詢。揀產品、揀問題，再致電或者用 WhatsApp 聯絡我哋。</p>
     </div>
-    <div class="cta">
+    <div class="pair-stack">
       <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
       <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
+      <a class="btn btn-call js-tel2" href="#">📞 致電 <span class="js-phone2"></span></a>
+      <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
     </div>
   </div>
 </header>
@@ -198,16 +209,12 @@
 
     <section class="panel contact" id="contact">
       <div class="left">
-        <div>
-          <h2><span class="n">3</span>聯絡我哋</h2>
-          <div class="phone-pair">
-            <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
-            <a class="phone-big js-tel2" href="#"><span class="js-phone2"></span></a>
-          </div>
-        </div>
-        <div class="cta">
-          <a class="btn btn-call outline js-tel" href="#">📞 打電話</a>
+        <h2><span class="n">3</span>聯絡我哋</h2>
+        <div class="pair-stack">
+          <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
           <a class="btn btn-wa js-wa" id="faq-wa" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
+          <a class="phone-big js-tel2" href="#"><span class="js-phone2"></span></a>
+          <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
         </div>
       </div>
       <div>
@@ -228,8 +235,12 @@
 </footer>
 
 <div class="dock">
-  <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
-  <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <div class="pair-stack">
+    <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn btn-call js-tel2" href="#">📞 致電 <span class="js-phone2"></span></a>
+    <a class="btn btn-wa js-wa2" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
 </div>
 
 <!-- 電話號碼同產品類別設定：喺 config.js 改，唔好喺呢頁直接寫號碼 -->
@@ -248,6 +259,7 @@
   var phones = document.querySelectorAll(".js-phone");
   var tels = document.querySelectorAll(".js-tel");
   var was = document.querySelectorAll(".js-wa");
+  var was2 = document.querySelectorAll(".js-wa2");
   var boxes = document.querySelectorAll('input[name="problem"]');
   var preview = document.getElementById("faq-preview");
 
@@ -354,12 +366,13 @@
     return lines.join("\n");
   }
   // WhatsApp 連結：號碼嚟自 config.js，內容按揀咗嘅類別同問題砌，並做 URL 編碼
-  function waHref() {
-    return "https://wa.me/" + cc + phone + "?text=" + encodeURIComponent(buildMessage());
+  function waHref(num) {
+    return "https://wa.me/" + cc + num + "?text=" + encodeURIComponent(buildMessage());
   }
   function refreshWa() {
     if (!phone) return;
-    was.forEach(function (el) { el.setAttribute("href", waHref()); });
+    was.forEach(function (el) { el.setAttribute("href", waHref(phone)); });
+    if (phone2) was2.forEach(function (el) { el.setAttribute("href", waHref(phone2)); });
     if (preview) preview.textContent = "WhatsApp 會預填：\n" + buildMessage();
   }
 
@@ -382,6 +395,7 @@
   boxes.forEach(function (b) { b.addEventListener("change", refreshWa); });
   // 撳 WhatsApp 掣嗰一刻再更新一次，確保帶最新揀選
   was.forEach(function (el) { el.addEventListener("click", refreshWa); });
+  was2.forEach(function (el) { el.addEventListener("click", refreshWa); });
   // 用瀏覽器「上一頁」返嚟時，剔選狀態可能被保留，所以每次顯示都重新計
   window.addEventListener("pageshow", refreshWa);
   refreshWa();
