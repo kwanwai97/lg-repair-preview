@@ -4,15 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>LG 洗衣機及 LG 家電維修服務</title>
-<meta name="description" content="LG 洗衣機同其他 LG 產品維修服務，歡迎致電或 WhatsApp 查詢。">
+<title>LG 洗衣機、雪櫃、抽濕機維修服務</title>
+<meta name="description" content="LG 洗衣機、雪櫃、抽濕機同其他 LG 產品維修服務，歡迎致電或 WhatsApp 查詢。">
 <style>
   :root {
     --brand: #1f4e79;
     --brand-dark: #163a5c;
-    --accent: #e8590c;
     --wa: #1fa855;
-    --wa-dark: #178a45;
     --bg: #f4f7fb;
     --card: #ffffff;
     --text: #1f2933;
@@ -26,86 +24,99 @@
     font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans HK", "Heiti TC", sans-serif;
     color: var(--text);
     background: var(--bg);
-    line-height: 1.6;
+    line-height: 1.5;
+    font-size: 15px;
   }
   a { color: inherit; }
-  .wrap { width: min(960px, 100% - 32px); margin: 0 auto; }
+  .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
 
-  header.top {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-  }
-  .top .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 12px 0;
-  }
-  .brand { font-weight: 700; font-size: 1.05rem; color: var(--brand); }
-  .top-tel {
-    text-decoration: none; font-weight: 700; color: var(--brand);
-    white-space: nowrap;
-  }
-
+  /* 頂部：標題 + 介紹 + 聯絡 */
   .hero {
     background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
     color: #fff;
-    padding: 48px 0 44px;
+    padding: 16px 0 14px;
   }
-  .hero h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.25; }
-  .hero p.lead { margin: 0 0 26px; font-size: clamp(1rem, 2.6vw, 1.2rem); opacity: .95; max-width: 36em; }
+  .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+  .hero p.lead { margin: 4px 0 0; font-size: .98rem; opacity: .95; }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 14px 22px; border-radius: 12px;
-    font-size: 1.1rem; font-weight: 700; text-decoration: none;
-    min-height: 52px; flex: 1 1 220px;
-    transition: transform .08s ease, filter .15s ease;
+    padding: 10px 18px; border-radius: 10px;
+    font-size: 1.05rem; font-weight: 700; text-decoration: none;
+    min-height: 46px; flex: 1 1 180px; white-space: nowrap;
   }
   .btn:active { transform: scale(.98); }
   .btn-call { background: #fff; color: var(--brand); }
   .btn-wa { background: var(--wa); color: #fff; }
-  .btn-wa:hover { filter: brightness(1.05); }
-  .btn svg { width: 22px; height: 22px; flex: none; }
 
-  section { padding: 40px 0; }
-  h2 { margin: 0 0 18px; font-size: 1.45rem; color: var(--brand); }
-
-  .grid {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  }
-  .item {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 18px 14px; text-align: center;
-  }
-  .item .ico { font-size: 2rem; line-height: 1; }
-  .item h3 { margin: 10px 0 4px; font-size: 1.05rem; }
-  .item p { margin: 0; color: var(--muted); font-size: .92rem; }
-
-  .steps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-  .step .num {
-    display: inline-flex; width: 30px; height: 30px; border-radius: 50%;
+  main .wrap { padding: 12px 0 8px; }
+  .cols { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--brand); }
+  h2 .n {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
     align-items: center; justify-content: center;
-    background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 8px;
+    background: var(--brand); color: #fff; font-size: .85rem; margin-right: 6px; vertical-align: 1px;
   }
-  .step p { margin: 0; }
+  .hint { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
 
-  .contact {
-    background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  /* 產品類別 */
+  .cat-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .cat {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+    padding: 8px 6px; font-weight: 700; cursor: pointer; user-select: none; text-align: center;
   }
-  .contact-box { text-align: center; }
+  .cat input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; flex: none; }
+  .cat:has(input:checked) { border-color: var(--brand); background: #eaf2fb; color: var(--brand); }
+  .cat:has(input:focus-visible), .faq:has(input:focus-visible) { outline: 3px solid #9cc3ea; outline-offset: 2px; }
+
+  .guide { border-top: 1px dashed var(--line); padding-top: 8px; }
+  .guide-row { display: grid; grid-template-columns: 1fr 170px; gap: 10px; align-items: start; }
+  .guide h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand); }
+  .guide ul { margin: 0; padding-left: 1.2em; font-size: .9rem; }
+  .guide li { margin: 2px 0; }
+  .guide .later { margin: 0; color: #b45309; background: #fff7ed; border-radius: 6px; padding: 4px 8px; display: inline-block; font-size: .92rem; }
+  .photo-slot {
+    border: 2px dashed #b8c2cf; border-radius: 10px; background: #f8fafc;
+    min-height: 110px; display: flex; align-items: center; justify-content: center;
+    text-align: center; color: var(--muted); padding: 8px; font-weight: 600; font-size: .88rem; white-space: nowrap;
+  }
+  .photo-grid { display: grid; gap: 6px; }
+  .photo-real { margin: 0; }
+  .photo-real img { width: 100%; max-height: 130px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .photo-real figcaption { color: var(--muted); font-size: .8rem; text-align: center; }
+  .send-note { margin: 8px 0 0; font-size: .88rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 6px 10px; }
+
+  /* 常見問題 */
+  .faq-list { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+  .faq {
+    display: flex; gap: 8px; align-items: center;
+    background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; cursor: pointer; user-select: none; font-weight: 600;
+  }
+  .faq input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--brand); cursor: pointer; }
+  .faq:has(input:checked) { border-color: var(--brand); background: #eaf2fb; }
+
+  /* 第 3 步：聯絡 */
+  .contact { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+  .contact .left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .phone-big {
-    display: inline-block; font-size: clamp(2rem, 8vw, 3rem); font-weight: 800;
-    letter-spacing: 2px; color: var(--brand); text-decoration: none; margin: 4px 0 18px;
+    font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: var(--brand); text-decoration: none; white-space: nowrap;
   }
-  .contact .cta { justify-content: center; max-width: 560px; margin: 0 auto; }
-  .info { margin: 26px auto 0; max-width: 480px; text-align: left; border-collapse: collapse; width: 100%; }
-  .info th, .info td { padding: 10px 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
-  .info th { color: var(--muted); width: 40%; }
-  .todo { color: #b45309; background: #fff7ed; border-radius: 6px; padding: 1px 6px; }
+  .contact .cta .btn { flex: 0 1 auto; min-width: 170px; }
+  .btn-call.outline { border: 2px solid var(--brand); }
+  .faq-preview {
+    margin: 0; padding: 6px 10px; border-radius: 8px;
+    background: #f0fdf4; border: 1px dashed #86efac; color: #166534; font-size: .86rem;
+    white-space: pre-wrap; line-height: 1.4;
+  }
+  .note { margin: 6px 0 0; color: var(--muted); font-size: .84rem; }
 
-  footer { padding: 24px 0 96px; color: var(--muted); font-size: .88rem; text-align: center; }
+  footer { padding: 6px 0 12px; color: var(--muted); font-size: .8rem; text-align: center; }
+  footer p { margin: 0; }
 
   /* 手機底部固定聯絡列 */
   .dock {
@@ -113,179 +124,89 @@
     display: none; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
   }
-  .dock .btn { flex: 1 1 0; font-size: 1rem; padding: 12px 8px; min-height: 48px; }
+  .dock .btn { flex: 1 1 0; font-size: 1rem; padding: 10px 8px; min-height: 46px; }
   .dock .btn-call { background: var(--brand); color: #fff; }
 
-  /* 常見問題 */
-  .faq-hint { margin: -8px 0 16px; color: var(--muted); }
-  .faq-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .faq {
-    display: flex; gap: 12px; align-items: flex-start;
-    background: var(--card); border: 2px solid var(--line); border-radius: 14px;
-    padding: 14px 16px; cursor: pointer; user-select: none;
-  }
-  .faq input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--brand); cursor: pointer; }
-  .faq strong { display: block; font-size: 1.05rem; }
-  .faq span.desc { display: block; color: var(--muted); font-size: .93rem; }
-  .faq:has(input:checked) { border-color: var(--brand); background: #eaf2fb; }
-  .faq:has(input:focus-visible) { outline: 3px solid #9cc3ea; outline-offset: 2px; }
-  .faq-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
-  .faq-actions .btn { flex: 0 1 320px; }
-  .faq-preview {
-    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
-    background: #f0fdf4; border: 1px dashed #86efac; color: #166534; font-size: .95rem;
-    white-space: pre-wrap;
-  }
-  .faq-note { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
-
-  /* 產品類別同型號位置 */
-  .cat-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-  .cat {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--card); border: 2px solid var(--line); border-radius: 999px;
-    padding: 10px 18px; font-weight: 700; cursor: pointer; user-select: none;
-  }
-  .cat input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); cursor: pointer; }
-  .cat:has(input:checked) { border-color: var(--brand); background: #eaf2fb; color: var(--brand); }
-  .cat:has(input:focus-visible) { outline: 3px solid #9cc3ea; outline-offset: 2px; }
-  .cat.later { color: var(--muted); background: #f1f3f6; cursor: not-allowed; font-weight: 600; }
-  .cat .tag { font-size: .78rem; font-weight: 600; border: 1px solid #cbd2dc; border-radius: 6px; padding: 0 6px; }
-  .guide { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .guide h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--brand); }
-  .guide ol { margin: 0 0 14px; padding-left: 1.4em; }
-  .guide li { margin: 4px 0; }
-  .photo-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .photo-slot {
-    border: 2px dashed #b8c2cf; border-radius: 12px; background: #f8fafc;
-    min-height: 150px; display: flex; align-items: center; justify-content: center;
-    text-align: center; color: var(--muted); padding: 16px; font-weight: 600;
-  }
-  .photo-real { margin: 0; }
-  .photo-real img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  .photo-real figcaption { color: var(--muted); font-size: .9rem; margin-top: 4px; text-align: center; }
-  .send-steps {
-    margin-top: 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px;
-  }
-  .send-steps strong.title { display: block; margin-bottom: 6px; }
-  .send-steps ol { margin: 0; padding-left: 1.4em; }
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr; }
+    .hero { padding: 14px 0 12px; }
+    .hero h1 { font-size: 1.35rem; }
+    .hero .cta { width: 100%; }
+    .cat-list { grid-template-columns: repeat(2, 1fr); }
+    .contact { grid-template-columns: 1fr; gap: 10px; }
+    .contact .cta { width: 100%; }
+    .contact .cta .btn { flex: 1 1 140px; }
     .dock { display: flex; }
-    .hero { padding: 36px 0 34px; }
+    footer { padding-bottom: 80px; }
+  }
+  @media (max-width: 420px) {
+    .guide-row { grid-template-columns: 1fr; }
+    .photo-slot { min-height: 70px; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="hero">
   <div class="wrap">
-    <div class="brand">LG 家電維修服務</div>
-    <a class="top-tel js-tel" href="#">📞 <span class="js-phone"></span></a>
+    <div>
+      <h1>LG 洗衣機、雪櫃、抽濕機維修</h1>
+      <p class="lead">其他 LG 產品都歡迎查詢。揀產品、揀問題，再致電或者用 WhatsApp 聯絡我哋。</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-call js-tel" href="#">📞 致電 <span class="js-phone"></span></a>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp 查詢</a>
+    </div>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap">
-      <h1>LG 洗衣機同其他 LG 產品維修服務</h1>
-      <p class="lead">屋企部 LG 洗衣機、雪櫃、冷氣機或者電視有問題？歡迎致電或者用 WhatsApp 聯絡我哋查詢維修。</p>
-      <div class="cta">
-        <a class="btn btn-call js-tel" href="#">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-          致電 <span class="js-phone"></span>
-        </a>
-        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>
-          WhatsApp 查詢
-        </a>
-      </div>
+  <div class="wrap">
+    <div class="cols">
+      <section class="panel" id="categories">
+        <h2><span class="n">1</span>揀產品類別，影低型號</h2>
+        <div class="cat-list" id="cat-list" role="radiogroup" aria-label="產品類別"></div>
+        <div class="guide" id="cat-guide"></div>
+        <p class="send-note">📷 影低型號之後，撳 WhatsApp 掣開對話，<strong>再喺 WhatsApp 自己附上張型號相</strong>，然後自己撳傳送。呢個網頁唔會傳相。</p>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2><span class="n">2</span>揀你遇到嘅問題</h2>
+        <p class="hint">可以揀多過一個，亦可以唔揀。</p>
+        <div class="faq-list">
+          <label class="faq"><input type="checkbox" name="problem" value="唔排水"><span>唔排水</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="唔甩水"><span>唔甩水</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="震動大"><span>震動大</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="漏水"><span>漏水</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="顯示故障碼"><span>顯示故障碼</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="唔著機"><span>唔著機</span></label>
+          <label class="faq"><input type="checkbox" name="problem" value="異音"><span>異音</span></label>
+        </div>
+      </section>
     </div>
+
+    <section class="panel contact" id="contact">
+      <div class="left">
+        <div>
+          <h2><span class="n">3</span>聯絡我哋</h2>
+          <a class="phone-big js-tel" href="#"><span class="js-phone"></span></a>
+        </div>
+        <div class="cta">
+          <a class="btn btn-call outline js-tel" href="#">📞 打電話</a>
+          <a class="btn btn-wa js-wa" id="faq-wa" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
+        </div>
+      </div>
+      <div>
+        <div class="faq-preview" id="faq-preview" aria-live="polite"></div>
+        <p class="note">WhatsApp 只會打開對話並預填內容，唔會自動送出，你可以睇過先自己撳傳送。</p>
+      </div>
+    </section>
   </div>
-
-  <section id="services">
-    <div class="wrap">
-      <h2>服務項目</h2>
-      <div class="grid">
-        <div class="item"><div class="ico">🫧</div><h3>洗衣機</h3><p>LG 洗衣機維修</p></div>
-        <div class="item"><div class="ico">🧊</div><h3>雪櫃</h3><p>LG 雪櫃維修</p></div>
-        <div class="item"><div class="ico">❄️</div><h3>冷氣機</h3><p>LG 冷氣機維修</p></div>
-        <div class="item"><div class="ico">📺</div><h3>電視</h3><p>LG 電視維修</p></div>
-        <div class="item"><div class="ico">🔧</div><h3>其他 LG 產品</h3><p>歡迎查詢</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how" style="padding-top:0">
-    <div class="wrap">
-      <h2>點樣聯絡</h2>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><p>喺下面「產品類別」揀你部 LG 產品，跟指示搵型號貼紙，用手機影低張型號相。</p></div>
-        <div class="step"><div class="num">2</div><p>喺「常見問題」揀低你遇到嘅問題（可以揀多過一個）。</p></div>
-        <div class="step"><div class="num">3</div><p>撳 WhatsApp 掣，會打開對話並預填類別同問題。之後請你喺 WhatsApp 自己附上張型號相，再撳傳送。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="categories" style="padding-top:0">
-    <div class="wrap">
-      <h2>產品類別：影低型號號碼</h2>
-      <p class="faq-hint">揀你部 LG 產品，睇吓型號貼紙喺邊，然後用手機影低張型號相。</p>
-      <div class="cat-list" id="cat-list" role="radiogroup" aria-label="產品類別"></div>
-      <div class="guide" id="cat-guide"></div>
-      <div class="send-steps">
-        <strong class="title">點樣將型號相俾我哋？</strong>
-        <ol>
-          <li>用手機影低型號貼紙，張相留喺手機度。</li>
-          <li>撳呢頁嘅 WhatsApp 掣，會打開 WhatsApp 對話，並預填你揀嘅類別同問題。</li>
-          <li>喺 WhatsApp 對話入面，你自己撳附件（迴紋針或者「+」），揀返張型號相附上。</li>
-          <li>睇清楚內容同張相，再自己撳傳送。</li>
-        </ol>
-        <p class="faq-note">注意：呢個網頁唔會自動傳相，WhatsApp 連結只會預填文字。張相要你喺 WhatsApp 自己附上。</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <h2>常見問題</h2>
-      <p class="faq-hint">LG 洗衣機同其他 LG 產品常見嘅問題，揀低你遇到嘅（可以揀多過一個），再撳 WhatsApp 掣，就會自動帶埋你揀嘅問題開 WhatsApp。</p>
-      <div class="faq-list">
-        <label class="faq"><input type="checkbox" name="problem" value="唔排水"><span><strong>唔排水</strong><span class="desc">洗完之後部機唔排水，啲水積喺桶入面。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="唔甩水"><span><strong>唔甩水</strong><span class="desc">部機唔識甩水，或者甩極都甩唔乾。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="震動大"><span><strong>震動大</strong><span class="desc">運作或者甩水嗰陣震得好勁，部機郁嚟郁去。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="漏水"><span><strong>漏水</strong><span class="desc">部機下面或者附近有水漏出嚟。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="顯示故障碼"><span><strong>顯示故障碼</strong><span class="desc">顯示屏出現錯誤代碼或者閃燈。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="唔著機"><span><strong>唔著機</strong><span class="desc">撳掣都冇反應，部機開唔到。</span></span></label>
-        <label class="faq"><input type="checkbox" name="problem" value="異音"><span><strong>異音</strong><span class="desc">運作嗰陣發出奇怪或者好嘈嘅聲。</span></span></label>
-      </div>
-      <div class="faq-actions">
-        <a class="btn btn-wa js-wa" id="faq-wa" href="#" target="_blank" rel="noopener">💬 用 WhatsApp 講低問題</a>
-      </div>
-      <div class="faq-preview" id="faq-preview" aria-live="polite"></div>
-      <p class="faq-note">撳咗之後只會打開 WhatsApp 對話並預填內容，唔會自動送出，你可以睇過先自己撳傳送。</p>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap contact-box">
-      <h2>聯絡我哋</h2>
-      <div><a class="phone-big js-tel" href="#"><span class="js-phone"></span></a></div>
-      <div class="cta">
-        <a class="btn btn-call js-tel" href="#" style="border:2px solid var(--brand)">📞 打電話</a>
-        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-      </div>
-      <table class="info">
-        <tr><th>服務地區</th><td><span class="todo">（待填）</span></td></tr>
-        <tr><th>服務時間</th><td><span class="todo">（待填）</span></td></tr>
-        <tr><th>收費</th><td><span class="todo">（待填）</span></td></tr>
-      </table>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>LG 家電維修服務　｜　電話：<span class="js-phone"></span></p>
-    <p>本網站係獨立維修服務介紹，與 LG 官方無關，亦非 LG 官方網站。</p>
+    <p>本網站係獨立維修服務介紹，與 LG 官方無關。</p>
   </div>
 </footer>
 
@@ -294,7 +215,7 @@
   <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 
-<!-- 電話號碼設定：喺 config.js 改，唔好喺呢頁直接寫號碼 -->
+<!-- 電話號碼同產品類別設定：喺 config.js 改，唔好喺呢頁直接寫號碼 -->
 <script src="config.js"></script>
 <script>
 (function () {
@@ -331,13 +252,19 @@
       catGuide.appendChild(el("p", null, "請喺上面揀產品類別。"));
       return;
     }
-    catGuide.appendChild(el("h3", null, "LG " + selectedCat.name + "：型號貼紙喺邊？"));
+    var row = el("div", "guide-row");
+    var left = el("div");
+    left.appendChild(el("h3", null, selectedCat.name + "：型號貼紙喺邊？"));
     var guide = Array.isArray(selectedCat.modelGuide) ? selectedCat.modelGuide : [];
     if (guide.length) {
-      var ol = el("ol");
-      guide.forEach(function (line) { ol.appendChild(el("li", null, line)); });
-      catGuide.appendChild(ol);
+      var ul = el("ul");
+      guide.forEach(function (line) { ul.appendChild(el("li", null, line)); });
+      left.appendChild(ul);
+    } else {
+      left.appendChild(el("p", "later", "型號位置指示：稍後補上"));
     }
+    row.appendChild(left);
+
     var grid = el("div", "photo-grid");
     var photos = Array.isArray(selectedCat.photos) ? selectedCat.photos : [];
     photos.forEach(function (p) {
@@ -346,7 +273,7 @@
       var fig = el("figure", "photo-real");
       var img = document.createElement("img");
       img.src = src;
-      img.alt = (p && p.caption) || ("LG " + selectedCat.name + " 型號位置相片");
+      img.alt = (p && p.caption) || (selectedCat.name + " 型號位置相片");
       img.loading = "lazy";
       fig.appendChild(img);
       if (p && p.caption) fig.appendChild(el("figcaption", null, p.caption));
@@ -355,36 +282,28 @@
     if (!grid.children.length) {
       grid.appendChild(el("div", "photo-slot", "型號位置相片：稍後補上"));
     }
-    catGuide.appendChild(grid);
+    row.appendChild(grid);
+    catGuide.appendChild(row);
   }
 
   if (catList) {
-    var firstReady = null;
+    var first = null;
     cats.forEach(function (c) {
       if (!c || !c.name) return;
-      if (c.ready === true) {
-        var lab = el("label", "cat");
-        var inp = document.createElement("input");
-        inp.type = "radio";
-        inp.name = "category";
-        inp.value = c.id || c.name;
-        inp.addEventListener("change", function () {
-          if (inp.checked) { selectedCat = c; renderGuide(); refreshWa(); }
-        });
-        lab.appendChild(inp);
-        lab.appendChild(el("span", null, c.name));
-        catList.appendChild(lab);
-        if (!firstReady) { firstReady = c; inp.checked = true; }
-      } else {
-        // 未上內容：只顯示「稍後加入」，唔可以揀
-        var later = el("span", "cat later");
-        later.setAttribute("aria-disabled", "true");
-        later.appendChild(el("span", null, c.name));
-        later.appendChild(el("span", "tag", "稍後加入"));
-        catList.appendChild(later);
-      }
+      var lab = el("label", "cat");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "category";
+      inp.value = c.id || c.name;
+      inp.addEventListener("change", function () {
+        if (inp.checked) { selectedCat = c; renderGuide(); refreshWa(); }
+      });
+      lab.appendChild(inp);
+      lab.appendChild(el("span", null, c.name));
+      catList.appendChild(lab);
+      if (!first) { first = c; inp.checked = true; }
     });
-    selectedCat = firstReady;
+    selectedCat = first;
     if (!cats.length) catList.appendChild(el("span", null, "（請檢查 config.js 嘅產品類別設定）"));
     renderGuide();
   }
@@ -393,9 +312,7 @@
   var MSG_DEFAULT = "你好，我想查詢 LG 產品維修。";
   function buildMessage() {
     var lines = [MSG_DEFAULT];
-    if (selectedCat) {
-      lines.push("產品類別：" + selectedCat.name);
-    }
+    if (selectedCat) lines.push("產品類別：" + selectedCat.name);
     var picked = [];
     boxes.forEach(function (b) { if (b.checked) picked.push(b.value); });
     if (picked.length) lines.push("遇到嘅問題：" + picked.join("、"));
@@ -421,8 +338,7 @@
     return;
   }
 
-  var display = phone;
-  phones.forEach(function (el) { el.textContent = display; });
+  phones.forEach(function (el) { el.textContent = phone; });
   tels.forEach(function (el) { el.setAttribute("href", "tel:+" + cc + phone); });
 
   boxes.forEach(function (b) { b.addEventListener("change", refreshWa); });
